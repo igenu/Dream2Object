@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dream2Object – Concept to Creation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --teal:      #0db39e;
+      --teal-light:#e6faf7;
+      --teal-mid:  #b2ede6;
+      --teal-dark: #088c7a;
+      --coral:     #ff6b6b;
+      --amber:     #f59e0b;
+      --cream:     #fdf8f3;
+      --text:      #1a2e2b;
+      --muted:     #6b8a85;
+      --border:    #e2f0ee;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Nunito',sans-serif; background:#fff; color:var(--text); overflow-x:hidden; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:200; background:rgba(255,255,255,0.93); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); transition:box-shadow 0.3s; }
+    nav.scrolled { box-shadow:0 4px 24px rgba(13,179,158,0.1); }
+    .nav-inner { max-width:1160px; margin:0 auto; padding:0 24px; height:68px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-mark { width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--teal),var(--teal-dark)); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(13,179,158,0.35); }
+    .logo-text { font-weight:900; font-size:1.2rem; color:var(--text); letter-spacing:-0.02em; }
+    .logo-text span { color:var(--teal); }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-weight:600; font-size:0.9rem; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--teal); }
+    .btn-nav { background:var(--teal); color:#fff; padding:10px 24px; border-radius:100px; font-weight:700; font-size:0.88rem; text-decoration:none; box-shadow:0 4px 14px rgba(13,179,158,0.3); transition:all 0.2s; }
+    .btn-nav:hover { background:var(--teal-dark); transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--text); border-radius:2px; }
+    .mobile-menu { display:none; flex-direction:column; background:#fff; border-top:1px solid var(--border); }
+    .mobile-menu a { padding:15px 24px; color:var(--muted); text-decoration:none; font-weight:600; border-bottom:1px solid var(--border); }
+    .mobile-menu a:hover { color:var(--teal); background:var(--teal-light); }
+    .mobile-menu.open { display:flex; }
+    @media(max-width:768px){ .nav-links,.btn-nav-wrap{ display:none; } .hamburger{ display:flex; } }
+
+    /* HERO */
+    #hero { padding:110px 24px 0; background:linear-gradient(160deg,#f0fdfb 0%,#fff 45%,#fff8f0 100%); overflow:hidden; position:relative; min-height:90vh; display:flex; align-items:center; }
+    .hero-blob { position:absolute; border-radius:50%; filter:blur(65px); opacity:0.55; pointer-events:none; }
+    .blob-1 { width:420px; height:420px; background:#b2f0e8; top:-80px; right:-80px; }
+    .blob-2 { width:300px; height:300px; background:#ffd9b0; bottom:60px; left:-60px; }
+    .blob-3 { width:200px; height:200px; background:#c4b5fd; top:40%; right:15%; }
+    .hero-inner { max-width:1160px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; z-index:2; padding-bottom:80px; }
+    @media(max-width:900px){ .hero-inner{ grid-template-columns:1fr; } }
+
+    .hero-pill { display:inline-flex; align-items:center; gap:8px; background:var(--teal-light); color:var(--teal-dark); border:1.5px solid var(--teal-mid); padding:6px 16px; border-radius:100px; font-size:0.78rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:20px; animation:fadeUp 0.6s ease both; }
+    .hero-pill .dot { width:7px; height:7px; background:var(--teal); border-radius:50%; animation:blink 1.8s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 { font-size:clamp(2.4rem,4.5vw,3.5rem); font-weight:900; line-height:1.1; letter-spacing:-0.025em; margin-bottom:18px; animation:fadeUp 0.6s 0.08s ease both; }
+    h1 em { font-style:normal; color:var(--teal); }
+    .hero-sub { font-size:1.05rem; color:var(--muted); line-height:1.75; max-width:440px; margin-bottom:36px; font-weight:500; animation:fadeUp 0.6s 0.16s ease both; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp 0.6s 0.24s ease both; }
+    .btn-primary { background:var(--teal); color:#fff; padding:14px 30px; border-radius:100px; font-weight:800; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s; box-shadow:0 6px 20px rgba(13,179,158,0.35); }
+    .btn-primary:hover { background:var(--teal-dark); transform:translateY(-2px); box-shadow:0 10px 30px rgba(13,179,158,0.4); }
+    .btn-outline { background:#fff; color:var(--text); padding:14px 30px; border-radius:100px; border:2px solid var(--border); font-weight:700; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s; }
+    .btn-outline:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+
+    .hero-trust { display:flex; align-items:center; gap:14px; margin-top:28px; animation:fadeUp 0.6s 0.32s ease both; }
+    .avatar-stack { display:flex; }
+    .avatar-stack img { width:34px; height:34px; border-radius:50%; border:2.5px solid #fff; margin-left:-10px; object-fit:cover; }
+    .avatar-stack img:first-child { margin-left:0; }
+    .trust-text { font-size:0.82rem; font-weight:600; color:var(--muted); line-height:1.5; }
+    .trust-text strong { color:var(--text); }
+
+    .hero-visual { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:14px; animation:fadeUp 0.6s 0.2s ease both; }
+    .hero-img { border-radius:20px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.1); position:relative; }
+    .hero-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease; }
+    .hero-img:hover img { transform:scale(1.05); }
+    .hero-img-main { grid-row:span 2; min-height:340px; }
+    .hero-img-sm { height:160px; }
+    .hero-badge { position:absolute; bottom:12px; left:12px; background:rgba(255,255,255,0.95); backdrop-filter:blur(8px); border-radius:12px; padding:10px 14px; font-size:0.78rem; font-weight:700; color:var(--text); box-shadow:0 4px 16px rgba(0,0,0,0.08); display:flex; align-items:center; gap:8px; }
+
+    /* MARQUEE */
+    .marquee-strip { background:var(--teal); padding:14px 0; overflow:hidden; white-space:nowrap; }
+    .marquee-inner { display:inline-flex; animation:marquee 22s linear infinite; }
+    .marquee-inner span { color:#fff; font-weight:700; font-size:0.88rem; padding:0 28px; display:inline-flex; align-items:center; gap:10px; }
+    .marquee-inner span::after { content:'✦'; opacity:0.6; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* SECTIONS */
+    .section-wrap { max-width:1160px; margin:0 auto; padding:88px 24px; }
+    .section-header { text-align:center; margin-bottom:56px; }
+    .section-tag { display:inline-block; background:var(--teal-light); color:var(--teal-dark); padding:5px 16px; border-radius:100px; font-size:0.75rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; }
+    h2 { font-size:clamp(1.9rem,3vw,2.7rem); font-weight:900; letter-spacing:-0.02em; line-height:1.18; margin-bottom:14px; }
+    .section-sub { color:var(--muted); font-size:1rem; line-height:1.75; max-width:500px; margin:0 auto; font-weight:500; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.55s ease,transform 0.55s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+
+    /* SERVICES */
+    #services { background:var(--cream); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px; }
+    .service-card { background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.05); border:1.5px solid #f0f0f0; transition:all 0.3s ease; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(13,179,158,0.13); border-color:var(--teal-mid); }
+    .service-img { height:180px; overflow:hidden; position:relative; }
+    .service-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .service-card:hover .service-img img { transform:scale(1.07); }
+    .service-chip { position:absolute; top:14px; left:14px; background:#fff; border-radius:100px; padding:5px 14px; font-size:0.72rem; font-weight:800; color:var(--teal-dark); box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+    .service-body { padding:24px; }
+    .service-icon-wrap { width:48px; height:48px; border-radius:14px; background:var(--teal-light); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:14px; }
+    .service-body h3 { font-size:1.1rem; font-weight:800; margin-bottom:8px; }
+    .service-body p { color:var(--muted); font-size:0.88rem; line-height:1.65; font-weight:500; }
+
+    /* GALLERY */
+    #gallery { background:#fff; }
+    .gallery-filters { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:40px; }
+    .filter-btn { padding:8px 22px; border-radius:100px; border:2px solid var(--border); background:#fff; color:var(--muted); font-weight:700; font-size:0.82rem; cursor:pointer; transition:all 0.2s; font-family:'Nunito',sans-serif; }
+    .filter-btn:hover,.filter-btn.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    @media(max-width:768px){ .gallery-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px){ .gallery-grid{ grid-template-columns:1fr; } }
+    .gallery-item { border-radius:20px; overflow:hidden; aspect-ratio:1; position:relative; cursor:pointer; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+    .gallery-item.wide { grid-column:span 2; aspect-ratio:2/1; }
+    .gallery-img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; display:block; }
+    .gallery-item:hover .gallery-img { transform:scale(1.07); }
+    .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(13,179,158,0.85) 0%,transparent 55%); opacity:0; transition:opacity 0.35s; display:flex; align-items:flex-end; padding:20px; }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .gallery-label { color:#fff; }
+    .gallery-label h4 { font-size:1rem; font-weight:800; margin-bottom:3px; }
+    .gallery-label p { font-size:0.78rem; opacity:0.85; font-weight:600; }
+    .gallery-heart { position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.92); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; opacity:0; transition:opacity 0.25s,transform 0.25s; transform:scale(0.8); }
+    .gallery-item:hover .gallery-heart { opacity:1; transform:scale(1); }
+
+    /* HOW IT WORKS */
+    #how { background:linear-gradient(160deg,#f0fdfb 0%,#fff8f0 100%); }
+    .steps-wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; position:relative; }
+    @media(max-width:768px){ .steps-wrap{ grid-template-columns:1fr 1fr; } }
+    @media(max-width:480px){ .steps-wrap{ grid-template-columns:1fr; } }
+    .steps-wrap::before { content:''; position:absolute; top:40px; left:12%; right:12%; height:2px; background:linear-gradient(90deg,var(--teal-mid),var(--teal),var(--teal-mid)); border-radius:2px; }
+    @media(max-width:768px){ .steps-wrap::before{ display:none; } }
+    .step { text-align:center; padding:0 8px; }
+    .step-circle { width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:1.6rem; position:relative; z-index:1; box-shadow:0 8px 24px rgba(0,0,0,0.08); }
+    .step:nth-child(1) .step-circle { background:linear-gradient(135deg,#b2f0e8,#e6faf7); }
+    .step:nth-child(2) .step-circle { background:linear-gradient(135deg,#ffd9b0,#fff3e0); }
+    .step:nth-child(3) .step-circle { background:linear-gradient(135deg,#c4b5fd,#ede9fe); }
+    .step:nth-child(4) .step-circle { background:linear-gradient(135deg,#a7f3d0,#d1fae5); }
+    .step-num { position:absolute; top:-4px; right:-4px; width:24px; height:24px; border-radius:50%; background:var(--teal); color:#fff; font-size:0.7rem; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(13,179,158,0.4); }
+    .step h3 { font-size:1rem; font-weight:800; margin-bottom:8px; }
+    .step p { color:var(--muted); font-size:0.85rem; line-height:1.65; font-weight:500; }
+
+    /* STATS */
+    .stats-bar { background:var(--teal); padding:48px 24px; }
+    .stats-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+    @media(max-width:600px){ .stats-inner{ grid-template-columns:1fr 1fr; } }
+    .stat-num { font-size:2.4rem; font-weight:900; color:#fff; letter-spacing:-0.02em; }
+    .stat-label { font-size:0.82rem; color:rgba(255,255,255,0.75); font-weight:600; margin-top:4px; }
+
+    /* PRICING */
+    #pricing { background:#fff; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    @media(max-width:768px){ .pricing-grid{ grid-template-columns:1fr; max-width:400px; margin:0 auto; } }
+    .pricing-card { border-radius:28px; padding:36px 28px; border:2px solid #f0f0f0; position:relative; transition:all 0.3s; background:#fff; }
+    .pricing-card:hover { transform:translateY(-4px); box-shadow:0 20px 50px rgba(0,0,0,0.08); }
+    .pricing-card.featured { background:linear-gradient(150deg,#0db39e,#088c7a); border-color:transparent; color:#fff; transform:scale(1.04); box-shadow:0 20px 60px rgba(13,179,158,0.35); }
+    .pricing-card.featured:hover { transform:scale(1.04) translateY(-4px); }
+    .pricing-tag { font-size:0.72rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; color:var(--teal); }
+    .pricing-card.featured .pricing-tag { color:rgba(255,255,255,0.75); }
+    .popular-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--amber); color:#fff; padding:5px 18px; border-radius:100px; font-size:0.72rem; font-weight:800; white-space:nowrap; }
+    .pricing-price { font-size:2.6rem; font-weight:900; letter-spacing:-0.03em; margin-bottom:4px; }
+    .pricing-price span { font-size:1rem; font-weight:600; opacity:0.7; }
+    .pricing-desc { font-size:0.85rem; opacity:0.7; margin-bottom:28px; font-weight:500; line-height:1.6; }
+    .pricing-features { list-style:none; margin-bottom:32px; display:flex; flex-direction:column; gap:11px; }
+    .pricing-features li { display:flex; align-items:center; gap:10px; font-size:0.88rem; font-weight:600; }
+    .check { width:22px; height:22px; border-radius:50%; background:rgba(13,179,158,0.15); display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--teal); flex-shrink:0; }
+    .pricing-card.featured .check { background:rgba(255,255,255,0.2); color:#fff; }
+    .pricing-btn { display:block; text-align:center; padding:13px 24px; border-radius:100px; font-weight:800; font-size:0.9rem; text-decoration:none; transition:all 0.2s; }
+    .pricing-btn.teal { background:var(--teal); color:#fff; box-shadow:0 4px 16px rgba(13,179,158,0.3); }
+    .pricing-btn.teal:hover { background:var(--teal-dark); transform:translateY(-1px); }
+    .pricing-btn.white { background:#fff; color:var(--teal-dark); }
+    .pricing-btn.white:hover { background:var(--teal-light); }
+    .pricing-btn.ghost { border:2px solid #f0f0f0; color:var(--text); }
+    .pricing-btn.ghost:hover { border-color:var(--teal); color:var(--teal); }
+
+    /* TESTIMONIALS */
+    #testimonials { background:var(--cream); }
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    @media(max-width:768px){ .reviews-grid{ grid-template-columns:1fr; } }
+    .review-card { background:#fff; border-radius:22px; padding:28px; border:1.5px solid #f0f0f0; transition:all 0.3s; }
+    .review-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,0.07); }
+    .review-quote { font-size:2.4rem; line-height:1; color:var(--teal-mid); margin-bottom:12px; font-family:'Lora',serif; }
+    .review-text { color:var(--muted); font-size:0.9rem; line-height:1.72; font-weight:500; margin-bottom:20px; }
+    .review-stars { color:var(--amber); font-size:0.9rem; letter-spacing:2px; margin-bottom:16px; }
+    .review-author { display:flex; align-items:center; gap:12px; }
+    .review-avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; border:2.5px solid var(--teal-mid); }
+    .review-name { font-weight:800; font-size:0.9rem; }
+    .review-loc { color:var(--muted); font-size:0.78rem; font-weight:500; }
+
+    /* CONTACT */
+    #contact { background:#fff; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+    @media(max-width:768px){ .contact-grid{ grid-template-columns:1fr; gap:40px; } }
+    .contact-left h3 { font-size:1.8rem; font-weight:900; margin-bottom:14px; }
+    .contact-left p { color:var(--muted); font-size:0.92rem; line-height:1.7; margin-bottom:28px; font-weight:500; }
+    .contact-card { display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; border:1.5px solid var(--border); text-decoration:none; color:inherit; margin-bottom:14px; transition:all 0.25s; background:#fff; }
+    .contact-card:hover { border-color:var(--teal); background:var(--teal-light); transform:translateX(4px); }
+    .contact-icon { width:44px; height:44px; border-radius:12px; background:var(--teal-light); display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0; }
+    .contact-label { font-size:0.72rem; color:var(--muted); font-weight:600; margin-bottom:2px; text-transform:uppercase; letter-spacing:0.05em; }
+    .contact-value { font-size:0.92rem; font-weight:700; }
+    .whatsapp-cta { display:flex; align-items:center; gap:12px; background:#25D366; color:#fff; padding:15px 28px; border-radius:100px; text-decoration:none; font-weight:800; font-size:0.95rem; margin-top:20px; width:fit-content; box-shadow:0 6px 22px rgba(37,211,102,0.3); transition:all 0.2s; }
+    .whatsapp-cta:hover { background:#1ebe5d; transform:translateY(-2px); }
+
+    .form-wrap { background:var(--cream); border-radius:28px; padding:36px; border:1.5px solid var(--border); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media(max-width:480px){ .form-row{ grid-template-columns:1fr; } }
+    .form-group { display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+    .form-label { font-size:0.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+    .form-input,.form-textarea,.form-select { background:#fff; border:2px solid #eef0f0; border-radius:12px; padding:12px 16px; font-family:'Nunito',sans-serif; font-size:0.92rem; color:var(--text); outline:none; transition:all 0.2s; width:100%; -webkit-appearance:none; }
+    .form-input:focus,.form-textarea:focus,.form-select:focus { border-color:var(--teal); box-shadow:0 0 0 4px rgba(13,179,158,0.1); }
+    .form-input::placeholder,.form-textarea::placeholder { color:#b0c4c0; }
+    .form-textarea { resize:vertical; min-height:110px; }
+    .form-submit { width:100%; background:var(--teal); color:#fff; padding:14px; border-radius:100px; border:none; font-family:'Nunito',sans-serif; font-size:0.95rem; font-weight:800; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 16px rgba(13,179,158,0.3); display:flex; align-items:center; justify-content:center; gap:8px; }
+    .form-submit:hover { background:var(--teal-dark); transform:translateY(-1px); }
+
+    /* FOOTER */
+    footer { background:var(--text); padding:64px 24px 32px; color:rgba(255,255,255,0.75); }
+    .footer-inner { max-width:1160px; margin:0 auto; }
+    .footer-top { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:56px; margin-bottom:48px; }
+    @media(max-width:768px){ .footer-top{ grid-template-columns:1fr; gap:36px; } }
+    .footer-brand .logo-text { color:#fff; }
+    .footer-brand p { margin-top:14px; font-size:0.88rem; line-height:1.75; max-width:270px; }
+    .footer-social { display:flex; gap:10px; margin-top:20px; }
+    .footer-social a { width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.6); text-decoration:none; transition:all 0.2s; }
+    .footer-social a:hover { background:var(--teal); color:#fff; transform:translateY(-2px); }
+    .footer-heading { font-size:0.8rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#fff; margin-bottom:18px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:11px; }
+    .footer-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.88rem; font-weight:600; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--teal); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .footer-bottom p { font-size:0.82rem; }
+    .footer-tagline { color:var(--teal); font-weight:700; font-size:0.82rem; }
+
+    /* FLOATING WA */
+    .float-wa { position:fixed; bottom:28px; right:28px; z-index:999; width:58px; height:58px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(37,211,102,0.45); text-decoration:none; animation:floatWA 3s ease-in-out infinite; transition:transform 0.2s; }
+    .float-wa:hover { transform:scale(1.1) !important; }
+    .float-wa-tooltip { position:absolute; right:70px; top:50%; transform:translateY(-50%); background:var(--text); color:#fff; padding:7px 14px; border-radius:100px; font-size:0.8rem; font-weight:700; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 0.2s; }
+    .float-wa:hover .float-wa-tooltip { opacity:1; }
+    @keyframes floatWA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#f0fdfb; }
+    ::-webkit-scrollbar-thumb { background:var(--teal-mid); border-radius:3px; }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa" href="https://wa.me/919876543210?text=Hi!%20I%20want%20a%20quote%20for%20a%203D%20print." target="_blank" rel="noopener">
+  <div class="float-wa-tooltip">Chat with us!</div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-text">Dream<span>2</span>Object</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <div class="btn-nav-wrap"><a href="#contact" class="btn-nav">Get a Quote 🎉</a></div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+    <a href="#how" onclick="toggleMenu()">How It Works</a>
+    <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+    <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+    <a href="#contact" onclick="toggleMenu()">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill"><span class="dot"></span>India's Custom 3D Printing Studio</div>
+      <h1>Bring Your <em>Ideas</em> to Life with 3D Printing</h1>
+      <p class="hero-sub">Keychains, statues, prototypes, gifts — we turn any idea into a real, tangible object. Custom-made, delivered across India.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">🛒 Order Now</a>
+        <a href="#gallery" class="btn-outline">See Our Work →</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatar-stack">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Customer">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&crop=face" alt="Customer">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&h=60&fit=crop&crop=face" alt="Customer">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&h=60&fit=crop&crop=face" alt="Customer">
+        </div>
+        <div class="trust-text"><strong>200+ happy customers</strong><br>⭐ 4.9 / 5 average rating</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img hero-img-main">
+        <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&h=700&fit=crop" alt="3D printed figurine">
+        <div class="hero-badge"><span>✨</span> Just delivered!</div>
+      </div>
+      <div class="hero-img hero-img-sm">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=280&fit=crop" alt="3D printer">
+        <div class="hero-badge" style="font-size:0.7rem;padding:7px 10px;"><span>🖨️</span> Printing now</div>
+      </div>
+      <div class="hero-img hero-img-sm">
+        <img src="https://images.unsplash.com/photo-1617839625591-e5a789593135?w=400&h=280&fit=crop" alt="3D print detail">
+        <div class="hero-badge" style="font-size:0.7rem;padding:7px 10px;"><span>📦</span> Ready to ship</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Name Keychains</span><span>Custom Figurines</span><span>Prototype Development</span><span>Wedding Gifts</span><span>Miniature Models</span><span>Product Prototypes</span><span>Architectural Models</span><span>3D Portraits</span><span>Trophy & Awards</span><span>Educational Models</span>
+    <span>Name Keychains</span><span>Custom Figurines</span><span>Prototype Development</span><span>Wedding Gifts</span><span>Miniature Models</span><span>Product Prototypes</span><span>Architectural Models</span><span>3D Portraits</span><span>Trophy & Awards</span><span>Educational Models</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">What We Offer</span>
+      <h2>Everything You Need,<br>Custom-Made for You</h2>
+      <p class="section-sub">From a simple name keychain to a complex prototype — we handle it all with care and precision.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1617839625591-e5a789593135?w=500&h=280&fit=crop" alt="3D Printing">
+          <span class="service-chip">Most Popular</span>
+        </div>
+        <div class="service-body">
+          <div class="service-icon-wrap">🖨️</div>
+          <h3>3D Printing</h3>
+          <p>High-quality FDM and resin printing with a wide range of materials — PLA, PETG, ABS. Precise, detailed, and durable.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=280&fit=crop" alt="Custom Design">
+        </div>
+        <div class="service-body">
+          <div class="service-icon-wrap">✏️</div>
+          <h3>Custom Design</h3>
+          <p>Share a sketch or photo — our designers will model it in 3D and send you a preview before we print.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=500&h=280&fit=crop" alt="Prototypes">
+        </div>
+        <div class="service-body">
+          <div class="service-icon-wrap">⚙️</div>
+          <h3>Prototype Development</h3>
+          <p>Entrepreneurs and startups trust us to rapidly iterate on product prototypes. Faster and more affordable than traditional methods.</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&h=280&fit=crop" alt="Gifts">
+          <span class="service-chip">Gift Idea ❤️</span>
+        </div>
+        <div class="service-body">
+          <div class="service-icon-wrap">🎁</div>
+          <h3>Personalized Gifts</h3>
+          <p>Name keychains, custom figurines, busts, and statues — unforgettable gifts for birthdays, weddings, and more.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">Our Works</span>
+      <h2>Objects We've Brought<br>to Life 🎨</h2>
+      <p class="section-sub">Browse our collection of custom prints made for real customers across India.</p>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+      <button class="filter-btn" onclick="setFilter(this,'gifts')">Gifts & Keychains</button>
+      <button class="filter-btn" onclick="setFilter(this,'statues')">Statues & Figures</button>
+      <button class="filter-btn" onclick="setFilter(this,'prototypes')">Prototypes</button>
+      <button class="filter-btn" onclick="setFilter(this,'models')">Models</button>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid">
+      <div class="gallery-item wide" data-cat="statues">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=800&h=450&fit=crop" alt="Custom figurine">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Custom Lion Statue</h4><p>Resin Print · 200mm</p></div></div>
+      </div>
+      <div class="gallery-item" data-cat="gifts">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&h=500&fit=crop" alt="Name keychain">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Name Keychain Set</h4><p>PLA Print · Custom Names</p></div></div>
+      </div>
+      <div class="gallery-item" data-cat="statues">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=500&fit=crop" alt="Miniature">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Dragon Miniature</h4><p>Resin Print · 80mm</p></div></div>
+      </div>
+      <div class="gallery-item" data-cat="prototypes">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=500&h=500&fit=crop" alt="Prototype">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Product Prototype</h4><p>PLA + PETG · Startup Project</p></div></div>
+      </div>
+      <div class="gallery-item" data-cat="models">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1568209865332-a15790aed756?w=500&h=500&fit=crop" alt="Architecture">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Architectural Model</h4><p>FDM Print · 1:50 Scale</p></div></div>
+      </div>
+      <div class="gallery-item" data-cat="gifts">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=500&h=500&fit=crop" alt="Trophy">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Personalized Trophy</h4><p>Resin Print · Polished Finish</p></div></div>
+      </div>
+      <div class="gallery-item" data-cat="statues">
+        <img class="gallery-img" src="https://images.unsplash.com/photo-1617839625591-e5a789593135?w=500&h=500&fit=crop" alt="Bust">
+        <div class="gallery-heart">❤️</div>
+        <div class="gallery-overlay"><div class="gallery-label"><h4>Decorative Bust</h4><p>FDM Print · 150mm</p></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;" class="reveal">
+      <a href="#contact" class="btn-primary" style="display:inline-flex;">🎨 Order Your Custom Print</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">Our Process</span>
+      <h2>From Idea to Object<br>in 4 Easy Steps</h2>
+      <p class="section-sub">No experience needed. Just share your idea — we'll handle everything else.</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="step reveal">
+        <div class="step-circle">💬<span class="step-num">1</span></div>
+        <h3>Share Your Idea</h3>
+        <p>Send us a photo, sketch, or description on WhatsApp or via our form. The simpler the better!</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">🎨<span class="step-num">2</span></div>
+        <h3>We Design It</h3>
+        <p>Our designers create a 3D model and share a digital preview. Revisions are always welcome.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">🖨️<span class="step-num">3</span></div>
+        <h3>We 3D Print It</h3>
+        <p>Once you approve, we print it on our professional machines with the best materials.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">📦<span class="step-num">4</span></div>
+        <h3>Delivered to You</h3>
+        <p>Safely packaged and shipped anywhere in India within 5–7 business days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="reveal"><div class="stat-num" data-target="500" data-suffix="+">0</div><div class="stat-label">Projects Delivered</div></div>
+    <div class="reveal"><div class="stat-num" data-target="200" data-suffix="+">0</div><div class="stat-label">Happy Customers</div></div>
+    <div class="reveal"><div class="stat-num" data-target="48" data-suffix="hr">0</div><div class="stat-label">Avg. Turnaround</div></div>
+    <div class="reveal"><div class="stat-num" data-target="100" data-suffix="%">0</div><div class="stat-label">Custom Made</div></div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">Pricing</span>
+      <h2>Simple, Honest Pricing</h2>
+      <p class="section-sub">No hidden fees. Pick a plan or reach out for a custom quote.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tag">Basic</div>
+        <div class="pricing-price">₹499 <span>/ item</span></div>
+        <p class="pricing-desc">Perfect for keychains, name tags, and small ready-to-print models.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span>PLA material</li>
+          <li><span class="check">✓</span>Up to 10cm size</li>
+          <li><span class="check">✓</span>Standard resolution</li>
+          <li><span class="check">✓</span>7-day delivery</li>
+          <li><span class="check">✓</span>1 revision</li>
+        </ul>
+        <a href="#contact" class="pricing-btn ghost">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="pricing-tag">Standard</div>
+        <div class="pricing-price">₹1,499 <span>/ item</span></div>
+        <p class="pricing-desc">Ideal for custom figurines, gifts, and detailed models with full design service.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span>PLA or PETG material</li>
+          <li><span class="check">✓</span>Up to 20cm size</li>
+          <li><span class="check">✓</span>High resolution</li>
+          <li><span class="check">✓</span>Custom design included</li>
+          <li><span class="check">✓</span>5-day delivery</li>
+          <li><span class="check">✓</span>3 revisions</li>
+        </ul>
+        <a href="#contact" class="pricing-btn white">Order Now 🎉</a>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-tag">Premium</div>
+        <div class="pricing-price">₹3,999 <span>/ item</span></div>
+        <p class="pricing-desc">For complex prototypes, large pieces, and professional-grade results.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span>All materials incl. Resin</li>
+          <li><span class="check">✓</span>Up to 40cm size</li>
+          <li><span class="check">✓</span>Ultra-high resolution</li>
+          <li><span class="check">✓</span>Post-processing &amp; finish</li>
+          <li><span class="check">✓</span>Priority 3-day delivery</li>
+          <li><span class="check">✓</span>Unlimited revisions</li>
+        </ul>
+        <a href="#contact" class="pricing-btn teal">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">Customer Love ❤️</span>
+      <h2>What Our Customers Say</h2>
+      <p class="section-sub">Real words from real customers across India who trusted us with their ideas.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">Ordered a custom lion statue for my dad's birthday and the detail was absolutely incredible. He couldn't believe it was 3D printed. Will definitely order again!</p>
+        <div class="review-author">
+          <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Rahul">
+          <div><div class="review-name">Rahul Sharma</div><div class="review-loc">📍 Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">Got a prototype for my startup's first product. Dream2Object delivered in 4 days and the fit was spot on. Saved us weeks compared to traditional methods!</p>
+        <div class="review-author">
+          <img class="review-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Ananya">
+          <div><div class="review-name">Ananya Patel</div><div class="review-loc">📍 Bangalore, Karnataka</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">Ordered 50 name keychains as wedding favours and every single one was perfect. The team was super responsive on WhatsApp throughout. Highly recommended!</p>
+        <div class="review-author">
+          <img class="review-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face" alt="Neha">
+          <div><div class="review-name">Neha Kulkarni</div><div class="review-loc">📍 Pune, Maharashtra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">Get in Touch</span>
+      <h2>Ready to Create<br>Something Amazing? 🚀</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <h3>Let's bring your idea to life!</h3>
+        <p>Tell us what you have in mind — a sketch, a photo, or just a description. We'll get back with a quote within a few hours.</p>
+        <a class="contact-card" href="mailto:hello@dream2object.in">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-label">Email Us</div><div class="contact-value">hello@dream2object.in</div></div>
+        </a>
+        <a class="contact-card" href="tel:+919876543210">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Call / WhatsApp</div><div class="contact-value">+91 98765 43210</div></div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Location</div><div class="contact-value">India · Pan-India Shipping</div></div>
+        </div>
+        <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20order%20a%20custom%203D%20print." class="whatsapp-cta" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <div style="margin-top:24px;background:linear-gradient(135deg,#f9a8d4,#c084fc,#818cf8);border-radius:20px;padding:20px 24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:2rem;">📸</div>
+          <div>
+            <div style="font-weight:800;font-size:0.92rem;color:#fff;margin-bottom:4px;">Follow us on Instagram</div>
+            <a href="https://instagram.com/dream2object" target="_blank" style="color:rgba(255,255,255,0.85);font-size:0.82rem;font-weight:600;text-decoration:none;">@dream2object →</a>
+          </div>
+        </div>
+      </div>
+      <div class="form-wrap reveal">
+        <div style="margin-bottom:24px;">
+          <div style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">Send Your Request</div>
+          <div style="color:var(--muted);font-size:0.85rem;font-weight:500;">We reply within a few hours ⚡</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" placeholder="Rahul Sharma">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp</label>
+            <input class="form-input" type="tel" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="rahul@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">What do you need?</label>
+          <select class="form-select">
+            <option value="" disabled selected>Choose a service</option>
+            <option>Name Keychain</option>
+            <option>Custom Figurine / Statue</option>
+            <option>Product Prototype</option>
+            <option>Architectural Model</option>
+            <option>Personalized Gift</option>
+            <option>Something Else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Describe Your Idea</label>
+          <textarea class="form-textarea" placeholder="Tell us what you want to create! The more detail the better. You can also share a photo on WhatsApp."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">
+          <span id="submitText">Send My Request</span><span>🚀</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <span class="logo-text">Dream<span>2</span>Object</span>
+        </a>
+        <p>Concept to Creation — India's friendly custom 3D printing studio. We turn your ideas into real, tangible objects, one layer at a time.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/dream2object" target="_blank" title="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://wa.me/919876543210" target="_blank" title="WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="mailto:hello@dream2object.in" title="Email">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">3D Printing</a></li>
+          <li><a href="#services">Custom Design</a></li>
+          <li><a href="#services">Prototypes</a></li>
+          <li><a href="#services">Name Keychains</a></li>
+          <li><a href="#services">Figurines & Statues</a></li>
+          <li><a href="#services">Personalized Gifts</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dream2Object. All rights reserved. Made with ❤️ in India.</p>
+      <span class="footer-tagline">✦ Concept to Creation</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+  // Mobile menu
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Stagger grid children
+  document.querySelectorAll('.services-grid .service-card, .reviews-grid .review-card, .pricing-grid .pricing-card, .steps-wrap .step').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+
+  // Stat counter
+  function countUp(el) {
+    const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+    let current = 0;
+    const step = Math.ceil(target / 50);
+    const t = setInterval(() => { current = Math.min(current + step, target); el.textContent = current + suffix; if (current >= target) clearInterval(t); }, 24);
+  }
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.stat-num').forEach(countUp); statObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  const sb = document.querySelector('.stats-bar');
+  if (sb) statObs.observe(sb);
+
+  // Gallery filter
+  function setFilter(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const items = document.querySelectorAll('.gallery-item');
+    items.forEach(item => { item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none'; });
+    // Re-apply wide to first visible item only in 'all' mode
+    items.forEach(i => i.classList.remove('wide'));
+    if (cat === 'all') {
+      const first = [...items].find(i => i.style.display !== 'none');
+      if (first) first.classList.add('wide');
+    }
+  }
+
+  // Form submit
+  function handleSubmit(btn) {
+    const txt = document.getElementById('submitText');
+    const orig = txt.textContent;
+    txt.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      txt.textContent = '✓ Sent! We\'ll reply soon';
+      btn.style.background = '#088c7a';
+      setTimeout(() => { txt.textContent = orig; btn.disabled = false; btn.style.background = ''; }, 3500);
+    }, 1200);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
